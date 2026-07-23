@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SurronBalkan — Sur-Ron & Stark Varg Srbija</title>
+<meta name="description" content="Prodaja Sur-Ron, Stark Varg i električnih terenskih motocikala na Balkanu. Bez buke, bez kompromisa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12130f;
+    --bg-2:#0c0d0a;
+    --surface:#1c1e17;
+    --surface-2:#23261c;
+    --line:#33362a;
+    --mud:#4a3b2a;
+    --volt:#d4ff3f;
+    --volt-dim:#a8cc2f;
+    --ember:#ff6a13;
+    --text:#f2f0e6;
+    --muted:#96937f;
+    --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Rajdhani', sans-serif;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.95;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  ::selection{background:var(--volt); color:#111;}
+
+  /* subtle noise/grain texture overlay */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(18,19,15,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:74px;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand img{height:34px; width:auto;}
+  .brand span{font-family:'Rajdhani'; font-weight:700; font-size:1.15rem; letter-spacing:0.04em; text-transform:uppercase;}
+  nav ul{list-style:none; display:flex; gap:34px;}
+  nav ul a{
+    font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--muted); font-weight:500;
+    position:relative; padding-bottom:4px;
+    transition:color 0.2s;
+  }
+  nav ul a:hover{color:var(--volt);}
+  nav ul a::after{
+    content:""; position:absolute; left:0; bottom:0;
+    width:0; height:2px; background:var(--volt);
+    transition:width 0.25s;
+  }
+  nav ul a:hover::after{width:100%;}
+  .nav-cta{
+    display:flex; align-items:center; gap:10px;
+    border:1px solid var(--volt); color:var(--volt);
+    padding:9px 18px; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:600;
+    transition:background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover{background:var(--volt); color:#111;}
+  .burger{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding-top:74px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(212,255,63,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,255,63,0.05) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse 80% 60% at 60% 40%, black, transparent 75%);
+  }
+  .hero-content{position:relative; z-index:2; width:100%;}
+  .eyebrow{
+    display:flex; align-items:center; gap:10px;
+    color:var(--volt); font-size:0.8rem; letter-spacing:0.18em; text-transform:uppercase;
+    margin-bottom:22px; font-weight:600;
+  }
+  .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--volt); box-shadow:0 0 12px var(--volt); animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.3;}}
+  .hero h1{
+    font-size:clamp(3rem, 8vw, 6.4rem);
+    max-width:900px;
+  }
+  .hero h1 .accent{color:var(--volt);}
+  .hero p{
+    max-width:520px; margin-top:26px;
+    font-size:1.05rem; color:var(--muted); line-height:1.6;
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:16px 30px;
+    font-family:'Rajdhani'; font-weight:700; font-size:1rem;
+    text-transform:uppercase; letter-spacing:0.04em;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--volt); color:#0c0d0a;}
+  .btn-primary:hover{background:#e4ff7a;}
+  .btn-ghost{border-color:var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--volt); color:var(--volt);}
+
+  /* speed dial signature graphic */
+  .dial-wrap{
+    position:absolute; right:-60px; top:50%; transform:translateY(-50%);
+    width:560px; height:560px;
+    z-index:1;
+    opacity:0.9;
+  }
+  @media(max-width:1100px){.dial-wrap{display:none;}}
+  .dial-wrap svg{width:100%; height:100%;}
+  .needle{transform-origin:280px 280px; animation:sweep 3.4s cubic-bezier(.22,1,.36,1) forwards;}
+  @keyframes sweep{
+    0%{transform:rotate(-130deg);}
+    100%{transform:rotate(70deg);}
+  }
+  .tick-major{stroke:var(--text); opacity:0.5;}
+  .tick-minor{stroke:var(--muted); opacity:0.25;}
+
+  .scroll-cue{
+    position:absolute; bottom:36px; left:28px; z-index:2;
+    display:flex; align-items:center; gap:10px;
+    color:var(--muted); font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase;
+  }
+  .scroll-cue .bar{width:1px; height:34px; background:linear-gradient(var(--volt), transparent);}
+
+  /* ---------- SECTION SCAFFOLDING ---------- */
+  section{padding:120px 0; position:relative;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:56px; gap:30px; flex-wrap:wrap;
+  }
+  .section-tag{
+    color:var(--volt); font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; font-weight:600; margin-bottom:14px; display:block;
+  }
+  .section-head h2{font-size:clamp(2.1rem, 4vw, 3rem);}
+  .section-head p{color:var(--muted); max-width:380px; font-size:0.95rem; line-height:1.6;}
+
+  .divider{
+    height:64px;
+    background-repeat:repeat-x;
+    background-size:32px 64px;
+    background-image:linear-gradient(115deg, transparent 45%, var(--line) 45%, var(--line) 55%, transparent 55%);
+    opacity:0.6;
+  }
+
+  /* ---------- STRIP / USP ---------- */
+  .strip{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--bg-2);
+  }
+  .strip .wrap{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    padding:0;
+  }
+  .strip-item{
+    padding:34px 28px; border-right:1px solid var(--line);
+  }
+  .strip-item:last-child{border-right:none;}
+  .strip-item .num{font-family:'JetBrains Mono'; color:var(--volt); font-size:0.78rem; display:block; margin-bottom:10px;}
+  .strip-item h3{font-size:1.1rem; margin-bottom:6px; text-transform:none; font-weight:600;}
+  .strip-item p{color:var(--muted); font-size:0.85rem; line-height:1.5;}
+  @media(max-width:900px){.strip .wrap{grid-template-columns:1fr 1fr;} .strip-item:nth-child(2){border-right:none;}}
+  @media(max-width:560px){.strip .wrap{grid-template-columns:1fr;} .strip-item{border-right:none !important; border-bottom:1px solid var(--line);}}
+
+  /* ---------- PRODUCTS ---------- */
+  .product-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media(max-width:900px){.product-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:600px){.product-grid{grid-template-columns:1fr;}}
+  .card{
+    background:var(--surface);
+    position:relative;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .card-media{
+    position:relative; aspect-ratio:4/3; overflow:hidden;
+    background:#000;
+  }
+  .card-media img{
+    width:100%; height:100%; object-fit:cover;
+    filter:grayscale(35%) contrast(1.05);
+    transition:transform 0.5s ease, filter 0.4s ease;
+  }
+  .card:hover .card-media img{transform:scale(1.06); filter:grayscale(0%) contrast(1.05);}
+  .badge{
+    position:absolute; top:14px; left:14px;
+    background:var(--ember); color:#111;
+    font-family:'JetBrains Mono'; font-size:0.72rem; font-weight:600;
+    padding:5px 10px; letter-spacing:0.03em;
+    clip-path:polygon(0 0,100% 0,92% 100%,0% 100%);
+  }
+  .badge.hot{background:var(--volt);}
+  .card-body{padding:22px 22px 26px; flex:1; display:flex; flex-direction:column;}
+  .card-body h3{
+    font-size:1.25rem; text-transform:none; font-weight:600; font-family:'Rajdhani'; letter-spacing:0.01em;
+    margin-bottom:14px;
+  }
+  .price-row{margin-top:auto; display:flex; align-items:baseline; gap:10px;}
+  .price-new{font-family:'JetBrains Mono'; color:var(--volt); font-size:1.35rem; font-weight:600;}
+  .price-old{font-family:'JetBrains Mono'; color:var(--muted); font-size:0.9rem; text-decoration:line-through;}
+  .card-cta{
+    margin-top:16px; font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--muted); display:flex; align-items:center; gap:8px;
+    transition:color 0.2s, gap 0.2s;
+  }
+  .card:hover .card-cta{color:var(--volt); gap:12px;}
+
+  .center-cta{text-align:center; margin-top:52px;}
+
+  /* ---------- SERVICES ---------- */
+  .services{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  @media(max-width:900px){.services{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.services{grid-template-columns:1fr;}}
+  .service{
+    background:var(--surface); padding:34px 26px; min-height:210px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:background 0.25s;
+  }
+  .service:hover{background:var(--surface-2);}
+  .service .mark{color:var(--volt); font-family:'JetBrains Mono'; font-size:0.85rem;}
+  .service h3{font-size:1.15rem; text-transform:none; font-weight:600; margin:22px 0 8px;}
+  .service p{color:var(--muted); font-size:0.85rem; line-height:1.55;}
+
+  /* ---------- ABOUT / GALLERY STRIP ---------- */
+  .about-layout{display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center;}
+  @media(max-width:900px){.about-layout{grid-template-columns:1fr; gap:40px;}}
+  .about-copy p{color:var(--muted); line-height:1.75; margin-bottom:18px; font-size:1rem;}
+  .about-copy .lead{color:var(--text); font-size:1.3rem; font-family:'Rajdhani'; font-weight:600; text-transform:none; margin-bottom:22px; line-height:1.4;}
+  .stat-row{display:flex; gap:40px; margin-top:34px;}
+  .stat{}
+  .stat .n{font-family:'JetBrains Mono'; color:var(--volt); font-size:1.8rem; display:block;}
+  .stat .l{color:var(--muted); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .about-media{
+    position:relative; aspect-ratio:1/1;
+    background:var(--surface); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .about-media img{width:100%; height:100%; object-fit:cover; filter:grayscale(25%);}
+  .about-media .frame-tag{
+    position:absolute; bottom:16px; left:16px;
+    font-family:'JetBrains Mono'; font-size:0.7rem; color:var(--volt);
+    background:rgba(12,13,10,0.75); padding:5px 10px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-band{
+    background:var(--bg-2);
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .contact-layout{
+    display:grid; grid-template-columns:1.2fr 1fr; gap:60px;
+  }
+  @media(max-width:900px){.contact-layout{grid-template-columns:1fr;}}
+  .contact-layout h2{font-size:clamp(2.2rem,5vw,3.4rem); margin-bottom:22px;}
+  .contact-layout > div > p{color:var(--muted); max-width:460px; line-height:1.7; margin-bottom:34px;}
+  .contact-list{display:flex; flex-direction:column; gap:0;}
+  .contact-list a, .contact-list .row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 0; border-top:1px solid var(--line);
+    font-family:'Rajdhani'; font-size:1.15rem; font-weight:600; text-transform:uppercase; letter-spacing:0.02em;
+  }
+  .contact-list a:last-child, .contact-list .row:last-child{border-bottom:1px solid var(--line);}
+  .contact-list .k{color:var(--muted); font-family:'JetBrains Mono'; font-size:0.78rem; text-transform:none; font-weight:400; letter-spacing:0.02em;}
+  .contact-list a span.arrow{color:var(--volt); transition:transform 0.2s;}
+  .contact-list a:hover span.arrow{transform:translateX(6px);}
+  .contact-list a:hover{color:var(--volt);}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:50px 0 34px;}
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+    padding-top:30px; border-top:1px solid var(--line);
+  }
+  .footer-brand{display:flex; align-items:center; gap:12px;}
+  .footer-brand img{height:26px;}
+  .footer-brand span{font-family:'Rajdhani'; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;}
+  footer .fine{color:var(--muted); font-size:0.78rem;}
+  footer nav ul{gap:24px;}
+  footer nav ul a{font-size:0.75rem;}
+
+  @media(max-width:760px){
+    nav ul{display:none;}
+    .section-head{align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img src="https://e2c.store/user-uploads/logo/960360_1784620223.png" alt="SurronBalkan logo">
+      <span>SurronBalkan</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#ponuda">Ponuda</a></li>
+        <li><a href="#usluge">Usluge</a></li>
+        <li><a href="#o-nama">O nama</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="https://www.instagram.com/surronbalkan/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+
+  <div class="dial-wrap">
+    <svg viewBox="0 0 560 560">
+      <circle cx="280" cy="280" r="230" fill="none" stroke="#33362a" stroke-width="1"/>
+      <circle cx="280" cy="280" r="180" fill="none" stroke="#33362a" stroke-width="1" opacity="0.5"/>
+      <g>
+        <!-- tick marks -->
+        <g id="ticks"></g>
+      </g>
+      <g class="needle">
+        <line x1="280" y1="280" x2="280" y2="90" stroke="#d4ff3f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="280" cy="280" r="10" fill="#d4ff3f"/>
+      </g>
+      <text x="280" y="400" text-anchor="middle" fill="#96937f" font-family="JetBrains Mono" font-size="14" letter-spacing="2">0 — 100% TORQUE</text>
+    </svg>
+  </div>
+
+  <div class="wrap hero-content">
+    <div class="eyebrow"><span class="dot"></span> Sur-Ron · Stark Varg · Balkan</div>
+    <h1>Bez buke.<br>Bez <span class="accent">kompromisa.</span></h1>
+    <p>Prodaja i uvoz električnih terenskih motocikala u regionu. Puna snaga, nula buke — vozi tamo gde benzinci ne smeju.</p>
+    <div class="hero-actions">
+      <a href="#ponuda" class="btn btn-primary">Pogledaj ponudu</a>
+      <a href="https://www.instagram.com/surronbalkan/" target="_blank" rel="noopener" class="btn btn-ghost">Prati nas na Instagramu</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><div class="bar"></div> Skroluj</div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="strip-item">
+      <span class="num">01</span>
+      <h3>0 dB pogon</h3>
+      <p>Elektromotor bez izduvnog zvuka — vozi u prirodi bez ograničenja.</p>
+    </div>
+    <div class="strip-item">
+      <span class="num">02</span>
+      <h3>Originalni uvoz</h3>
+      <p>Sur-Ron i Stark Varg modeli, fabrički pakovani, sa punom dokumentacijom.</p>
+    </div>
+    <div class="strip-item">
+      <span class="num">03</span>
+      <h3>Servis i delovi</h3>
+      <p>Redovno održavanje, rezervni delovi i custom nadogradnje na jednom mestu.</p>
+    </div>
+    <div class="strip-item">
+      <span class="num">04</span>
+      <h3>Isporuka na Balkanu</h3>
+      <p>Dogovor i transport za Srbiju i region.</p>
+    </div>
+  </div>
+</div>
+
+<section id="ponuda">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">Trenutna ponuda</span>
+        <h2>Vozila spremna<br>za isporuku</h2>
+      </div>
+      <p>Ograničene količine — modeli na akciji se menjaju svake nedelje. Javi se na Instagram za rezervaciju.</p>
+    </div>
+
+    <div class="product-grid">
+
+      <div class="card">
+        <div class="card-media">
+          <span class="badge">Popust</span>
+          <img src="https://e2c.store/user-uploads/product/product_523590_1784793468.jpg" alt="KTM SX 125/150 #1">
+        </div>
+        <div class="card-body">
+          <h3>KTM SX 125/150 #1</h3>
+          <div class="price-row">
+            <span class="price-new">€500</span>
+            <span class="price-old">€3.250</span>
+          </div>
+          <div class="card-cta">Pošalji upit <span>→</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <span class="badge">Popust</span>
+          <img src="https://e2c.store/user-uploads/product/product_441719_1784797208.jpg" alt="Stark Varg Camo">
+        </div>
+        <div class="card-body">
+          <h3>Stark Varg Camo</h3>
+          <div class="price-row">
+            <span class="price-new">€500</span>
+            <span class="price-old">€800</span>
+          </div>
+          <div class="card-cta">Pošalji upit <span>→</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <span class="badge">Popust</span>
+          <img src="https://e2c.store/user-uploads/product/product_905356_1784797405.jpg" alt="Stark Varga Custom #2">
+        </div>
+        <div class="card-body">
+          <h3>Stark Varga Custom #2</h3>
+          <div class="price-row">
+            <span class="price-new">€500</span>
+            <span class="price-old">€700</span>
+          </div>
+          <div class="card-cta">Pošalji upit <span>→</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <span class="badge hot">🔥 Vrelo</span>
+          <img src="https://e2c.store/user-uploads/product/product_908554_1784797604.jpg" alt="Stark Varg Custom #3">
+        </div>
+        <div class="card-body">
+          <h3>Stark Varg Custom #3</h3>
+          <div class="price-row">
+            <span class="price-new">€400</span>
+            <span class="price-old">€800</span>
+          </div>
+          <div class="card-cta">Pošalji upit <span>→</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <span class="badge">Iznenađenje</span>
+          <img src="https://e2c.store/user-uploads/product/product_226116_1784797744.jpg" alt="Random Stark Varg">
+        </div>
+        <div class="card-body">
+          <h3>Random Stark Varg</h3>
+          <div class="price-row">
+            <span class="price-new">€500</span>
+            <span class="price-old">€12.000</span>
+          </div>
+          <div class="card-cta">Pošalji upit <span>→</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <span class="badge hot">🔥 Vrelo</span>
+          <img src="https://e2c.store/user-uploads/product/product_492443_1784797953.jpg" alt="Stark Varg #6">
+        </div>
+        <div class="card-body">
+          <h3>Stark Varg #6</h3>
+          <div class="price-row">
+            <span class="price-new">€500</span>
+            <span class="price-old">€600</span>
+          </div>
+          <div class="card-cta">Pošalji upit <span>→</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="center-cta">
+      <a href="https://www.instagram.com/surronbalkan/" target="_blank" rel="noopener" class="btn btn-ghost">Vidi celu ponudu na Instagramu</a>
+    </div>
+  </div>
+</section>
+
+<section id="usluge">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">Usluge</span>
+        <h2>Sve za tvoju<br>električnu mašinu</h2>
+      </div>
+      <p>Od prve vožnje do custom nadogradnje — pratimo bajk kroz ceo njegov vek.</p>
+    </div>
+
+    <div class="services">
+      <div class="service">
+        <span class="mark">/01</span>
+        <div>
+          <h3>Servis i dijagnostika</h3>
+          <p>Redovno održavanje, kontrola baterije i pogona, softverska podešavanja.</p>
+        </div>
+      </div>
+      <div class="service">
+        <span class="mark">/02</span>
+        <div>
+          <h3>Rezervni delovi</h3>
+          <p>Originalni i zamenski delovi za Sur-Ron i Stark modele na lageru i po porudžbini.</p>
+        </div>
+      </div>
+      <div class="service">
+        <span class="mark">/03</span>
+        <div>
+          <h3>Custom nadogradnje</h3>
+          <p>Camo folije, performans setovi, prilagođena oprema po tvom zahtevu.</p>
+        </div>
+      </div>
+      <div class="service">
+        <span class="mark">/04</span>
+        <div>
+          <h3>Uvoz po porudžbini</h3>
+          <p>Ne vidiš model koji tražiš? Naručujemo direktno po tvojoj specifikaciji.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="o-nama">
+  <div class="wrap about-layout">
+    <div class="about-copy">
+      <span class="section-tag">O nama</span>
+      <p class="lead">SurronBalkan je nastao iz jedne opsesije: terenske vožnje bez zvuka motora i bez granica.</p>
+      <p>Pratimo Sur-Ron i Stark scenu od početka i danas donosimo te iste mašine direktno na Balkan — sa punom podrškom, servisom i zajednicom koja voli da vozi.</p>
+      <p>Svaki bajk koji izađe iz naših ruku je proveren, spreman za stazu i praćen realnim savetom, bez uvijanja.</p>
+      <div class="stat-row">
+        <div class="stat"><span class="n mono">0dB</span><span class="l">Buka pogona</span></div>
+        <div class="stat"><span class="n mono">100%</span><span class="l">Momenat od starta</span></div>
+        <div class="stat"><span class="n mono">RS</span><span class="l">Region pokrivenosti</span></div>
+      </div>
+    </div>
+    <div class="about-media">
+      <img src="https://e2c.store/user-uploads/product/product_492443_1784797953.jpg" alt="Stark Varg u dvorištu">
+      <span class="frame-tag">SurronBalkan — teren</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact-band" id="kontakt">
+  <div class="wrap contact-layout">
+    <div>
+      <span class="section-tag">Kontakt</span>
+      <h2>Spreman za<br>tišinu i gas?</h2>
+      <p>Najbrži odgovor dobijaš preko Instagrama — pošalji poruku, pošalji sliku modela koji te zanima, mi se javljamo istog dana.</p>
+      <a href="https://www.instagram.com/surronbalkan/" target="_blank" rel="noopener" class="btn btn-primary">Piši nam na Instagram</a>
+    </div>
+    <div class="contact-list">
+      <a href="https://www.instagram.com/surronbalkan/" target="_blank" rel="noopener">
+        <span>Instagram <span class="k">@surronbalkan</span></span>
+        <span class="arrow">→</span>
+      </a>
+      <div class="row">
+        <span>Lokacija <span class="k">Srbija · region po dogovoru</span></span>
+      </div>
+      <div class="row">
+        <span>Radno vreme <span class="k">pon–sub, po dogovoru</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <a href="#top" class="footer-brand">
+        <img src="https://e2c.store/user-uploads/logo/960360_1784620223.png" alt="SurronBalkan logo">
+        <span>SurronBalkan</span>
+      </a>
+      <nav>
+        <ul style="display:flex; list-style:none;">
+          <li><a href="#ponuda">Ponuda</a></li>
+          <li><a href="#usluge">Usluge</a></li>
+          <li><a href="#o-nama">O nama</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <span class="fine">© 2026 SurronBalkan. Sva prava zadržana.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // generate speedometer ticks
+  (function(){
+    const g = document.getElementById('ticks');
+    if(!g) return;
+    const cx=280, cy=280, rOuter=230, rInnerMajor=205, rInnerMinor=215;
+    const startAngle=-130, endAngle=130; // degrees
+    const totalTicks=28;
+    for(let i=0;i<=totalTicks;i++){
+      const angle = startAngle + (endAngle-startAngle) * (i/totalTicks);
+      const rad = angle * Math.PI/180;
+      const isMajor = i % 4 === 0;
+      const rIn = isMajor ? rInnerMajor : rInnerMinor;
+      const x1 = cx + rOuter*Math.sin(rad);
+      const y1 = cy - rOuter*Math.cos(rad);
+      const x2 = cx + rIn*Math.sin(rad);
+      const y2 = cy - rIn*Math.cos(rad);
+      const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1',x1); line.setAttribute('y1',y1);
+      line.setAttribute('x2',x2); line.setAttribute('y2',y2);
+      line.setAttribute('class', isMajor ? 'tick-major' : 'tick-minor');
+      line.setAttribute('stroke-width', isMajor ? '2' : '1');
+      g.appendChild(line);
+    }
+  })();
+</script>
+
+</body>
+</html>
